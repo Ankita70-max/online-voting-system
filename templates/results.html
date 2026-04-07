@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Results — VoteSecure{% endblock %}
+{% block content %}
+<div class="page-container">
+  <div class="page-header">
+    <h1>Live Results</h1>
+    <span class="settings-election-name">{{ settings.election_name }}</span>
+  </div>
+
+  <div class="results-summary">
+    <div class="stat-card">
+      <span class="stat-num">{{ total_votes }}</span>
+      <span class="stat-label">Total Votes</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">{{ candidates|length }}</span>
+      <span class="stat-label">Candidates</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">{{ '🟢' if settings.voting_open else '🔴' }}</span>
+      <span class="stat-label">{{ 'Voting Open' if settings.voting_open else 'Voting Closed' }}</span>
+    </div>
+  </div>
+
+  {% if candidates %}
+  <div class="results-list">
+    {% for candidate in candidates %}
+    {% set pct = ((candidate.vote_count / total_votes * 100) | round(1)) if total_votes > 0 else 0 %}
+    <div class="result-row {% if loop.first and total_votes > 0 %}leading{% endif %}">
+      <div class="result-rank">
+        {% if loop.first and total_votes > 0 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}#{{ loop.index }}{% endif %}
+      </div>
+      <div class="result-symbol">{{ candidate.symbol }}</div>
+      <div class="result-info">
+        <div class="result-name">{{ candidate.name }}</div>
+        <div class="result-party">{{ candidate.party }}</div>
+        <div class="result-bar-wrap">
+          <div class="result-bar" style="width: {{ pct }}%"></div>
+        </div>
+      </div>
+      <div class="result-votes">
+        <span class="vote-count">{{ candidate.vote_count }}</span>
+        <span class="vote-pct">{{ pct }}%</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">No candidates have been added yet.</div>
+  {% endif %}
+
+  {% if not current_user.has_voted and settings.voting_open %}
+  <div class="cta-banner">
+    <p>You haven't voted yet!</p>
+    <a href="{{ url_for('dashboard') }}" class="btn-primary">Cast Your Vote →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

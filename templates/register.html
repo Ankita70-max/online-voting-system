@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Register — VoteSecure{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">🗳️</div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Register to cast your vote</p>
+    </div>
+    <form method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose a username" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Min. 6 characters" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Repeat password" required>
+      </div>
+      <button type="submit" class="btn-primary full-width">Create Account →</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+  <div class="auth-visual">
+    <div class="visual-content">
+      <h2>Why Register?</h2>
+      <ul class="feature-list">
+        <li>✅ Your identity is verified</li>
+        <li>🔒 Only one vote per account</li>
+        <li>📈 Track live results</li>
+        <li>🌐 Participate in democracy</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

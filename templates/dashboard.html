@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Vote — VoteSecure{% endblock %}
+{% block content %}
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ settings.election_name }}</h1>
+    <div class="status-badge {% if settings.voting_open %}open{% else %}closed{% endif %}">
+      {{ '🟢 Voting Open' if settings.voting_open else '🔴 Voting Closed' }}
+    </div>
+  </div>
+
+  {% if current_user.has_voted %}
+  <div class="voted-banner">
+    <span class="voted-icon">✅</span>
+    <div>
+      <strong>Vote Recorded!</strong>
+      <p>You voted for <strong>{{ current_user.vote.candidate.name }}</strong>. Thank you for participating.</p>
+    </div>
+    <a href="{{ url_for('results') }}" class="btn-primary">View Results →</a>
+  </div>
+  {% elif not settings.voting_open %}
+  <div class="closed-banner">
+    <span>🔴</span>
+    <p>Voting is currently closed by the administrator.</p>
+  </div>
+  {% endif %}
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num">{{ candidates|length }}</span>
+      <span class="stat-label">Candidates</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">{{ total_votes }}</span>
+      <span class="stat-label">Votes Cast</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">{{ '✅' if current_user.has_voted else '⏳' }}</span>
+      <span class="stat-label">Your Status</span>
+    </div>
+  </div>
+
+  <div class="candidates-grid">
+    {% for candidate in candidates %}
+    <div class="candidate-card {% if current_user.has_voted and current_user.vote.candidate_id == candidate.id %}voted-card{% endif %}">
+      <div class="candidate-symbol">{{ candidate.symbol }}</div>
+      <div class="candidate-info">
+        <h3>{{ candidate.name }}</h3>
+        <span class="candidate-party">{{ candidate.party }}</span>
+        <p class="candidate-bio">{{ candidate.bio }}</p>
+      </div>
+      {% if not current_user.has_voted and settings.voting_open %}
+      <form method="POST" action="{{ url_for('cast_vote') }}" onsubmit="return confirmVote('{{ candidate.name }}')">
+        <input type="hidden" name="candidate_id" value="{{ candidate.id }}">
+        <button type="submit" class="btn-vote">Cast My Vote</button>
+      </form>
+      {% elif current_user.has_voted and current_user.vote.candidate_id == candidate.id %}
+      <div class="your-choice">✅ Your Choice</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
