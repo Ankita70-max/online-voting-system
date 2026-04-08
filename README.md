@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #  VoteSecure - Online Voting System
 
 A secure, full-featured digital voting platform built with Flask and SQLite.
@@ -94,3 +95,6 @@ online-voting-system/
 
 Ankita | B.E. Computer Science & Engineering  
 Project Duration: Jul - Aug 2025
+=======
+# online-voting-system
+>>>>>>> dc14925cc882347806d32de5c9d06deb75a3e21d
